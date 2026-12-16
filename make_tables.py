@@ -1,4 +1,4 @@
-"""汇总论文表2~表4。用法: python make_tables.py results/results_all.json  或  python make_tables.py out"""
+"""汇总论文表2~表4。用法: python make_tables.py results_all.json  或  python make_tables.py out"""
 import json, glob, sys, os
 import numpy as np
 from scipy import stats

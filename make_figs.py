@@ -1,4 +1,4 @@
-"""由实验结果绘制论文图2、图3。用法: python make_figs.py results/results_all.json  或  python make_figs.py out   （图片保存在当前目录）"""
+"""由实验结果绘制论文图2、图3。用法: python make_figs.py results_all.json  或  python make_figs.py out   （图片保存在当前目录）"""
 import json, os, sys
 import numpy as np
 import matplotlib

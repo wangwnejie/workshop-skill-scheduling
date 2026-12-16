@@ -11,8 +11,8 @@
 | `make_tables.py` | 由实验结果汇总论文表2~表4中的数值 |
 | `make_figs.py` | 由实验结果绘制论文图2、图3 |
 | `export_data.py` | 导出主实验（本文方法，种子1~8）生成的全部报工记录 |
-| `results/results_all.json` | 本文运行得到的全部234个实验结果，合并为一个JSON文件（键为实验名，含逐日技能估计误差和加班工时） |
-| `data/` | 主实验8个随机种子下仿真生成的全部报工记录（reports_seed*.csv，每行一条：天、员工、工位、工时、产量、不良数、真实技能、8维特征、有效效率标签）及工位参数（stations_seed*.csv） |
+| `results_all.json` | 本文运行得到的全部234个实验结果，合并为一个JSON文件（键为实验名，含逐日技能估计误差和加班工时） |
+| `reports_seed1~8.csv`、`stations_seed1~8.csv` | 主实验8个随机种子下仿真生成的全部报工记录（reports_seed*.csv，每行一条：天、员工、工位、工时、产量、不良数、真实技能、8维特征、有效效率标签）及工位参数（stations_seed*.csv） |
 
 ## 运行环境
 
@@ -28,7 +28,7 @@ pip install -r requirements.txt
 python run_all.py out        # 全部实验，结果写入 out/，已存在的结果自动跳过
 python make_tables.py out    # 打印论文表2~表4的数值
 python make_figs.py out      # 绘制图2、图3
-python export_data.py data   # 重新导出报工数据
+python export_data.py data   # 重新导出报工数据到 data/ 文件夹
 ```
 
 单个实验示例：
@@ -40,7 +40,7 @@ print(r['fulfill'], r['ot_week'], r['wk_std'], r['mae_ai'])
 r = shopsim.run('ai', 1, {'eta': 0.08})  # 修改任一参数，参数名见 shopsim.DEFAULT
 ```
 
-全部实验在2核普通计算机上约需40 min。也可直接用已有结果：python make_tables.py results/results_all.json，python make_figs.py results/results_all.json。所有随机过程由种子控制，同一种子下各方法面对相同的需求与缺勤序列。
+全部实验在2核普通计算机上约需40 min。也可直接用已有结果：python make_tables.py results_all.json，python make_figs.py results_all.json。所有随机过程由种子控制，同一种子下各方法面对相同的需求与缺勤序列。
 
 ## 主要参数（shopsim.DEFAULT）
 
